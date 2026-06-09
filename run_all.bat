@@ -1,0 +1,13 @@
+@echo off
+echo Starting PFAI Project...
+
+echo Starting Frontend...
+start cmd /k "cd frontend && npm run dev"
+
+echo Starting Main Backend...
+start cmd /k "cd backend && ..\venv\Scripts\uvicorn app.main:app --reload --port 8000"
+
+echo Starting Chatbot Backend...
+start cmd /k "cd chatbot && ..\venv\Scripts\uvicorn main:app --reload --port 8001"
+
+echo All services started!
